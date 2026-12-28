@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Ronghao Yu (虞镕浩), PhD student at Zhejiang University. Research on latent reasoning, 3D human motion, multimodal reinforcement learning and robot manipulation.">
+  <meta name="author" content="Ronghao Yu">
+  <meta name="color-scheme" content="light dark">
+  <title>Ronghao Yu · 虞镕浩 | Zhejiang University</title>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"ProfilePage",
+    "mainEntity":{
+      "@type":"Person",
+      "name":"Ronghao Yu",
+      "alternateName":"虞镕浩",
+      "jobTitle":"PhD Student",
+      "affiliation":{"@type":"CollegeOrUniversity","name":"Zhejiang University"},
+      "alumniOf":[{"@type":"CollegeOrUniversity","name":"ShanghaiTech University"},{"@type":"CollegeOrUniversity","name":"Zhejiang University of Technology"}],
+      "sameAs":["https://github.com/Erwin2233","https://huggingface.co/RHYu2233"],
+      "knowsAbout":["3D human motion","Latent reasoning","Reinforcement learning","Embodied AI"]
+    }
+  }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="preload" href="assets/portrait.webp" as="image">
+  <script>
+    let settings={};
+    try{ settings=JSON.parse(localStorage.getItem('ry-preferences-v1'))||{} }catch{}
+    const urlLang = new URLSearchParams(location.search).get('lang');
+    let zh=(urlLang || settings.language)==='zh';
+    const root=document.documentElement;
+    root.dataset.theme=settings.theme || (matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+    root.lang=zh?'zh-CN':'en';
+  </script>
+  <link rel="stylesheet" href="site.css">
+  <script src="assets/icons.js" defer></script>
+  <script src="research.js" defer></script>
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#about" id="skip">Skip to content</a>
+  <header class="header-wrapper"><div class="container bar">
+    <a href="#about" class="signature" aria-label="Ronghao Yu"><img src="assets/mark.svg" width="50" height="47" alt=""><span>Ronghao Yu</span></a>
+    <nav aria-label="Sections" id="nav"></nav>
+    <div class="settings"><button id="lang" type="button"></button><button id="theme" type="button"></button><button id="menu" aria-expanded="false" aria-controls="nav" type="button"></button></div>
+  </div></header>
+  <main class="main-layout container">
+    <aside class="left-hero" id="profile">
+      <img class="portrait" src="assets/portrait.webp" alt="Ronghao Yu · 虞镕浩" width="520" height="520" fetchpriority="high">
+      <div id="contact"></div>
+    </aside>
+    <div class="right-content">
+      <section id="about" tabindex="-1"></section>
+      <section id="news"></section>
+      <section id="publications"></section>
+      <section id="experience"></section>
+      <section id="awards"></section>
+    </div>
+  </main>
+  <footer class="container" id="footer"></footer>
+  <dialog id="preview" aria-labelledby="paper-title"></dialog>
+  <a id="up" href="#about" aria-label="Back to top"></a>
+  <noscript><h1>Ronghao Yu · 虞镕浩</h1><p>PhD student at Zhejiang University. My research connects language, human motion and robotics.</p><a href="Ronghao-Yu-CV.pdf">Academic CV · 学术简历</a></noscript>
+</body>
+</html>
