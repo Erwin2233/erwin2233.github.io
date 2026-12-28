@@ -11,16 +11,17 @@ const papers = [
   {
     id:'blade', short:'BLADE', venue:'AAAI', year:2027, key:'yu2027blade',
     title:'BLADE: Bidirectional Latent Adapter Encoding with Direction-Aware Reinforcement for Unified Text-Motion Learning',
-    authors:['Ronghao Yu','Yang Liu','Xiyue Bai','Juncheng Wang','Chao Xu','Yimo Shao','Baigui Sun','Yong Liu','Shujun Wang'],
-    conference:'Proceedings of the AAAI Conference on Artificial Intelligence', accepted:true,
-    link:'https://openreview.net/forum?id=RbMOJDzF4e',
+    authors:['Ronghao Yu','Chao Xu','Xiyue Bai','Juncheng Wang','Yang Liu','Yimo Shao','Baigui Sun','Yong Liu','Shujun Wang'],
+    equal:3, conference:'Proceedings of the AAAI Conference on Artificial Intelligence', accepted:true,
+    link:'https://github.com/Erwin2233/BLADE/blob/main/BLADE%20-%20Bidirectional%20Latent%20Adapter%20Encoding%20with%20Direction-Aware%20Reinforcement%20for%20Unified%20Text-Motion%20Learning.pdf',
+    linkLabel:'PDF', repository:'https://github.com/Erwin2233/BLADE', openreview:'https://openreview.net/forum?id=RbMOJDzF4e',
     topic:['Text ↔ Motion','文本与动作双向生成'],
     alt:['A sequence of poses paired with a sentence in both directions','文字描述与连续动作之间的双向对应关系'],
     question:['Can one model both perform an instruction and describe what it sees?', '同一个模型能否根据指令生成动作，也能看懂动作并描述它？'],
-    method:['BLADE uses a shared adapter to connect language and human motion. We train the two directions with separate GRPO rewards. For generation, we measure how well the motion follows the instruction. For captioning, we compare the description with several human references.','BLADE 用共享适配器连接语言与人体动作。我们为两个方向分别设计 GRPO 奖励。生成动作时，评估动作是否符合指令。描述动作时，将模型生成的描述与多条人工参考文本进行比较。'],
-    result:['On HumanML3D, BLADE reduced inference latency by 66% for motion generation and 67% for captioning relative to explicit chain-of-thought reasoning.','在 HumanML3D 上，相比显式思维链，BLADE 将动作生成的推理延迟降低了 66%，动作描述的推理延迟降低了 67%。'],
-    metric:['Inference latency · explicit reasoning = 100','相对推理延迟 · 显式推理 = 100'],
-    bars:[['Explicit reasoning','显式推理',100],['Generation','动作生成',34],['Captioning','动作描述',33]]
+    method:['BLADE learns to replace written reasoning steps with 16 continuous latent states. A shared adapter adjusts each state for the task. We reward generated motion for matching the instruction and reference motion, and captions for capturing what people wrote about the movement.','BLADE 在训练中逐步用 16 个连续的隐状态替代文字推理步骤。共享适配器根据任务调整每一步的状态。生成动作时，模型根据动作与指令和参考动作的匹配程度获得奖励。描述动作时，奖励取决于生成的文字与多条人工描述在用词和语义上的一致性。'],
+    result:['We tested both models on 4,640 HumanML3D examples in batches of 32. Compared with our retrained UniMo baseline, BLADE achieved a 2.90× speedup for motion generation and a 2.91× speedup for captioning.','在 HumanML3D 的 4,640 个测试样本上，我们每批评测 32 个样本。BLADE 的动作生成和动作描述速度分别是我们重新训练的 UniMo 的 2.90 倍和 2.91 倍。'],
+    metric:['Evaluation time per sample · UniMo = 100%','平均每个样本的评测耗时 · UniMo = 100%'],
+    bars:[['UniMo','UniMo',100,'100%'],['Generation','动作生成',34.5,'34.5%'],['Captioning','动作描述',34.4,'34.4%']]
   },
   {
     id:'lact', short:'LaCT-Motion', venue:'ECCV', year:2026, key:'yu2026practice',

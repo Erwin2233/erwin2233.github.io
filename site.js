@@ -51,8 +51,9 @@ function about(){
 }
 function news(){
  const see=(id,name)=>`<button data-open="${id}" aria-haspopup="dialog">${name}</button>`;
+ const blade=papers.find(p=>p.id==='blade');
  const entries=[
-  ['AAAI 2027', tr(`Our paper ${see('blade','BLADE')} on unified text–motion learning was accepted.`,`我们的文本与动作双向生成论文 ${see('blade','BLADE')} 获 AAAI 录用。`)],
+  ['AAAI 2027', tr(`Our paper ${see('blade','BLADE')} was accepted. ${external(blade.link,'Read the paper')} on ${external(blade.repository,'GitHub')}.`,`${see('blade','BLADE')} 获 AAAI 录用，${external(blade.link,'论文全文')}已在 ${external(blade.repository,'GitHub')} 公开。`)],
   ['ECCV 2026',tr(`We released the ${external(profile.code,'code')} and ${external(profile.checkpoint,'model weights')} for ${see('lact','LaCT-Motion')}.`,`${see('lact','LaCT-Motion')} 已公开${external(profile.code,'源代码')}和${external(profile.checkpoint,'模型权重')}。`)],
   ['IROS 2026',tr(`Our work on robot manipulation, ${see('vla','TS-Mask VLA')}, was accepted.`,`我们的机器人操作研究 ${see('vla','TS-Mask VLA')} 获 IROS 录用。`)],
   [tr('Sep 2025','2025.09'),tr('I started my PhD at Zhejiang University.','我进入浙江大学控制科学与工程学院攻读博士学位。')],
@@ -66,7 +67,9 @@ function authors(p){
 }
 function actions(p,detail=false){
  return `<div class="paper-actions">
-  ${external(p.link,i('file-text',16)+tr('Paper','论文'))}
+  ${external(p.link,i('file-text',16)+(p.linkLabel||tr('Paper','论文')))}
+  ${p.repository?external(p.repository,github+'GitHub'):''}
+  ${p.openreview&&detail?external(p.openreview,i('arrow-up-right',16)+'OpenReview'):''}
   ${p.code?external(p.code,i('code-xml',16)+tr('Code','代码')):''}
   ${p.weights?external(p.weights,i('boxes',16)+tr('Weights','权重')):''}
   ${p.pdf?external(p.pdf,i('file-down',16)+'PDF'):''}
@@ -121,7 +124,7 @@ function bibtex(p){
  const fields={title:'{'+p.title+'}',author:names,booktitle:p.conference,year:p.year};
  if(p.doi)fields.doi=p.doi;
  if(p.accepted)fields.note='Accepted';
- fields.url=p.link;
+ fields.url=p.repository||p.link;
  return `@inproceedings{${p.key},\n${Object.entries(fields).map(([k,v])=>`  ${k} = {${v}}`).join(',\n')}\n}`;
 }
 function preview(id,cite=false){
