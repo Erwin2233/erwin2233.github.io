@@ -45,9 +45,13 @@ function about(){
     </div>
     <a class="cv" href="${p.cv}" target="_blank" rel="noopener">${i('file-text',18)}${tr('Curriculum Vitae','中英文学术简历')}${i('arrow-up-right',16)}</a>`;
   const advisor=external(p.advisor,tr('Prof. Yong Liu','刘勇教授'));
+  const nanoMuse=external('https://nanomuse.cn/','nanoMuse');
+  const guangyi=external('https://lgy0404.github.io/',tr('Guangyi Liu','刘广义（Guangyi Liu）'));
+  const collaborate=`<a href="mailto:${p.email}?subject=nanoMuse%20collaboration">${tr('Get in touch','来信交流与合作')}</a>`;
   $('about').innerHTML=`<h2>${tr('Hi, I’m Ronghao','你好，我是虞镕浩')}${rays}</h2>
    <p>${tr(`I’m a PhD student at the College of Control Science and Engineering, ${external(p.university,'Zhejiang University')}, advised by ${advisor}. I received my master’s degree in Computer Science and Technology from ShanghaiTech University.`,`我目前在${external(p.school,'浙江大学控制科学与工程学院')}攻读博士学位，导师为${advisor}。此前，我在上海科技大学获得计算机科学与技术硕士学位，师从杨锐教授。`)}</p>
-   <p>${tr(`I study how models translate between <strong>language and human motion</strong>. My research combines <strong>latent reasoning</strong> and <strong>reinforcement learning</strong> to plan movements, generate 3D motion and describe it in words. I also work on vision-language-action models for robot manipulation.`,`我研究如何让模型在<strong>自然语言与人体动作</strong>之间双向转换。我结合<strong>隐式推理</strong>与<strong>强化学习</strong>，让模型根据指令规划并生成三维动作，也让它用语言描述动作。我还研究视觉语言动作模型在机器人操作中的应用。`)}</p>`;
+   <p>${tr(`I study how models translate between <strong>language and human motion</strong>. My research combines <strong>latent reasoning</strong> and <strong>reinforcement learning</strong> to plan movements, generate 3D motion and describe it in words. I also work on vision-language-action models for robot manipulation.`,`我研究如何让模型在<strong>自然语言与人体动作</strong>之间双向转换。我结合<strong>隐式推理</strong>与<strong>强化学习</strong>，让模型根据指令规划并生成三维动作，也让它用语言描述动作。我还研究视觉语言动作模型在机器人操作中的应用。`)}</p>
+   <p id="nanomuse">${tr(`I’m working on ${nanoMuse} with ${guangyi}, the paper’s first author. This open-source personal agent works across phones and computers. ${collaborate} if you’d like to collaborate.`,`我目前正与 ${nanoMuse} 论文第一作者${guangyi}一起推进这个跨设备的开源个人智能体项目。欢迎${collaborate}。`)}</p>`;
 }
 function news(){
  const see=(id,name)=>`<button data-open="${id}" aria-haspopup="dialog">${name}</button>`;
